@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MinusCircle, PackagePlus, Pencil, Trash2, X } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../lib/inventory.js';
 
@@ -8,6 +8,7 @@ function defaultDate(today) {
 
 export default function StockDialog({ mode, lot, today, onClose, onSubmit }) {
   const dialogRef = useRef(null);
+  const titleId = useId();
   const [draft, setDraft] = useState(() => lot ? {
     name: lot.name, category: lot.category, quantity: String(lot.quantity), unit: lot.unit,
     bestBefore: lot.bestBefore, location: lot.location, notes: lot.notes || ''
@@ -57,53 +58,59 @@ export default function StockDialog({ mode, lot, today, onClose, onSubmit }) {
     }
   }
 
-  const fieldError = name => issues[name] ? <span className="field-error">{issues[name]}</span> : null;
+  const fieldId = name => `${titleId}-${name}`;
+  const fieldProps = name => ({
+    id: fieldId(name),
+    'aria-invalid': issues[name] ? true : undefined,
+    'aria-describedby': issues[name] ? `${fieldId(name)}-error` : undefined
+  });
+  const fieldError = name => issues[name] ? <span id={`${fieldId(name)}-error`} className="field-error">{issues[name]}</span> : null;
   return (
-    <dialog ref={dialogRef} className="stock-dialog" onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
+    <dialog ref={dialogRef} aria-labelledby={titleId} className="stock-dialog" onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
       onClick={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>
       <form onSubmit={submit} className="dialog-content">
         <div className="dialog-heading">
           <span className={`dialog-icon ${mode === 'delete' ? 'danger-icon' : ''}`}><Icon size={20} /></span>
           <div>
             <p className="eyebrow">Stock management</p>
-            <h2>{details.title}</h2>
+            <h2 id={titleId}>{details.title}</h2>
           </div>
           <button type="button" className="icon-button close-button" aria-label="Close dialog" disabled={busy} onClick={onClose}><X size={19} /></button>
         </div>
         {isForm ? (
           <div className="form-grid">
-            <label className="full">Item name
-              <input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="e.g. Gala apples" autoFocus />
+            <div className="form-field full"><label htmlFor={fieldId('name')}>Item name</label>
+              <input {...fieldProps('name')} name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="e.g. Gala apples" autoFocus />
               {fieldError('name')}
-            </label>
-            <label>Category
-              <select name="category" value={draft.category} onChange={change}>
+            </div>
+            <div className="form-field"><label htmlFor={fieldId('category')}>Category</label>
+              <select {...fieldProps('category')} name="category" value={draft.category} onChange={change}>
                 {CATEGORIES.map(value => <option key={value}>{value}</option>)}
               </select>
               {fieldError('category')}
-            </label>
-            <label>Unit
-              <select name="unit" value={draft.unit} onChange={change}>
+            </div>
+            <div className="form-field"><label htmlFor={fieldId('unit')}>Unit</label>
+              <select {...fieldProps('unit')} name="unit" value={draft.unit} onChange={change}>
                 {UNITS.map(value => <option key={value}>{value}</option>)}
               </select>
               {fieldError('unit')}
-            </label>
-            <label>Quantity
-              <input type="number" name="quantity" value={draft.quantity} onChange={change} required min={mode === 'create' ? 1 : 0} max={100000} step={1} />
+            </div>
+            <div className="form-field"><label htmlFor={fieldId('quantity')}>Quantity</label>
+              <input {...fieldProps('quantity')} type="number" name="quantity" value={draft.quantity} onChange={change} required min={mode === 'create' ? 1 : 0} max={100000} step={1} />
               {fieldError('quantity')}
-            </label>
-            <label>Best before
-              <input type="date" name="bestBefore" value={draft.bestBefore} onChange={change} required />
+            </div>
+            <div className="form-field"><label htmlFor={fieldId('bestBefore')}>Best before</label>
+              <input {...fieldProps('bestBefore')} type="date" name="bestBefore" value={draft.bestBefore} onChange={change} required />
               {fieldError('bestBefore')}
-            </label>
-            <label className="full">Storage location
-              <input name="location" value={draft.location} onChange={change} required maxLength={60} placeholder="e.g. Cool room A" />
+            </div>
+            <div className="form-field full"><label htmlFor={fieldId('location')}>Storage location</label>
+              <input {...fieldProps('location')} name="location" value={draft.location} onChange={change} required maxLength={60} placeholder="e.g. Cool room A" />
               {fieldError('location')}
-            </label>
-            <label className="full"><span>Notes <span className="optional">Optional</span></span>
-              <textarea name="notes" value={draft.notes} onChange={change} maxLength={240} rows={2} placeholder="Add a note about this lot" />
+            </div>
+            <div className="form-field full"><label htmlFor={fieldId('notes')}><span>Notes <span className="optional">Optional</span></span></label>
+              <textarea {...fieldProps('notes')} name="notes" value={draft.notes} onChange={change} maxLength={240} rows={2} placeholder="Add a note about this lot" />
               {fieldError('notes')}
-            </label>
+            </div>
           </div>
         ) : mode === 'consume' ? (
           <div className="dialog-body">

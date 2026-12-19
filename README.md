@@ -112,9 +112,10 @@ I installed [Code0 / CodeZero](https://marketplace.visualstudio.com/items?itemNa
 
 | Development activity | Code0 interaction and outcome | Independent verification |
 | --- | --- | --- |
-| Prepare the workspace | Installed the extension and opened its panel to check whether repository context was available. Account setup was required. | Confirmed the extension installation and inspected the app’s API and web directory structure. |
-| Seek implementation context | Looked for `CodeZero: Chat` in the VS Code command palette. No usable chat command appeared in the restricted workspace. A fresh window still showed the setup screen. | Verified the stock validation and date rules with Node tests. |
-| Recheck access during integration testing | Used **Check again** in the CodeZero panel. The account remained in setup, so I could not obtain Code0 suggestions for the API or browser workflows. | Ran the API integration tests and built the React application independently. |
+| Prepare the workspace | Installed Code0 and opened the VS Code panel to check whether repository context was available. Account setup was required. | Confirmed the extension installation and inspected the API and web directory structure. |
+| Seek implementation context | Looked for `CodeZero: Chat` in the command palette. No usable chat command appeared in the restricted workspace. A fresh window showed the setup screen. | Verified the stock validation and date rules with Node tests. |
+| Inspect development history | Opened `CodeZero: Git Tree` from the command palette. It returned to account setup, so the visual history was unavailable. | Checked the local Git commit and tracked files before publication. |
+| Trace the stock workflow | Opened `CodeZero: Functions` while checking access to function tracing, then rechecked the account with **Check again**. Setup remained incomplete. | Ran the API integration tests and the browser workflow independently. |
 
 Code0’s AI-assisted planning, tracing and test-writing features remain unverified until the organization grants access. No AI suggestions from Code0 are claimed in this implementation.
 

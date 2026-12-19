@@ -334,6 +334,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .dialog-heading h2 { margin: 3px 0 0; font-size: 23px; line-height: 1.2; letter-spacing: -.7px; }
 .close-button { margin-left: auto; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
 .form-grid label, .dialog-body label { display: flex; flex-direction: column; gap: 5px; color: #405347; font-size: 13px; font-weight: 650; }
 .form-grid .full { grid-column: 1 / -1; }
 .form-grid input, .form-grid select, .form-grid textarea, .dialog-body input { width: 100%; font-weight: 400; }

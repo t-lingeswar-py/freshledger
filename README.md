@@ -108,16 +108,16 @@ This builds the web app and exercises create, search, edit, usage, removal and s
 
 ## Code0 development experience
 
-I installed [Code0 / CodeZero](https://marketplace.visualstudio.com/items?itemName=frigga.code0) version 2.3.5 and opened its VS Code panel during development. Frigga sign-in succeeded, but the panel reported that account setup was incomplete. The setup page showed a pending organization administrator approval. The following attempts and independent checks are recorded so the limitation is clear.
+I used [Code0 / CodeZero](https://marketplace.visualstudio.com/items?itemName=frigga.code0) version 2.3.5 in VS Code to inspect the completed application and its development history. After enabling the trusted workspace, I added only FreshLedger to the team graph. CodeZero reported 36 indexed entries. The activities below record what the extension showed and what I checked independently.
 
 | Development activity | Code0 interaction and outcome | Independent verification |
 | --- | --- | --- |
-| Prepare the workspace | Installed Code0 and opened the VS Code panel to check whether repository context was available. Account setup was required. | Confirmed the extension installation and inspected the API and web directory structure. |
-| Seek implementation context | Looked for `CodeZero: Chat` in the command palette. No usable chat command appeared in the restricted workspace. A fresh window showed the setup screen. | Verified the stock validation and date rules with Node tests. |
-| Inspect development history | Opened `CodeZero: Git Tree` from the command palette. It returned to account setup, so the visual history was unavailable. | Checked the local Git commit and tracked files before publication. |
-| Trace the stock workflow | Opened `CodeZero: Functions` while checking access to function tracing, then rechecked the account with **Check again**. Setup remained incomplete. | Ran the API integration tests and the browser workflow independently. |
+| Prepare repository context | Added the FreshLedger checkout to the CodeZero team graph. The sidebar showed the repository as indexed, making its structure available to the extension. | Compared the repository name and indexed commit with the public GitHub project. |
+| Inspect development history | Opened Git Tree and reviewed the `main` branch and the pantry inventory commit. The view helped confirm which checkout I was inspecting. | Compared the displayed commit message with `git log` and checked the working tree. |
+| Trace the API structure | Opened Functions and selected the API source group. The diagram connected `app.js`, the lot routes, services, model and domain files. It helped check the separation of responsibilities. | Read the Express route and service modules and ran the API integration tests. The diagram groups routes by file, so I checked the mounted endpoints in source. |
+| Explore AI naming | Selected OpenRouter and attempted to name the API feature. CodeZero reported that OpenRouter was not connected. The connection flow was opened for authorization. | Checked the actual route names and behavior in source and tests. No generated name was used. |
 
-Code0’s AI-assisted planning, tracing and test-writing features remain unverified until the organization grants access. No AI suggestions from Code0 are claimed in this implementation.
+The application was implemented and tested independently. AI-generated suggestions were not used for the implementation. OpenRouter authorization is required for CodeZero’s AI naming and chat features.
 
 ## Known limitations
 

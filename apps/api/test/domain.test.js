@@ -20,6 +20,12 @@ test('freshness boundaries use whole UTC calendar days', () => {
   assert.equal(status('2026-12-18', 0), 'depleted');
 });
 
+test('the seven-day freshness boundary spans a year change', () => {
+  const today = '2026-12-28';
+  assert.equal(lotStatus({ quantity: 1, bestBefore: '2027-01-04' }, today), 'soon');
+  assert.equal(lotStatus({ quantity: 1, bestBefore: '2027-01-05' }, today), 'fresh');
+});
+
 test('creation trims text and rejects invalid or empty updates', () => {
   const input = { name: '  Pears ', category: 'Produce', quantity: 2, unit: 'kg', bestBefore: '2027-01-02', location: ' Shelf ' };
   assert.equal(createLotSchema.parse(input).name, 'Pears');

@@ -61,3 +61,11 @@ test('concurrent consumption cannot take stock below zero', async () => {
   await request(app).post(url).send({ amount: 1 }).expect(409);
   await request(app).post(url).send({ amount: 0 }).expect(400);
 });
+
+test('consuming a removed lot returns 404', async () => {
+  const { body } = await request(app).post('/api/lots').send(input).expect(201);
+  const url = `/api/lots/${body.lot.id}`;
+  await request(app).delete(url).expect(204);
+  const response = await request(app).post(`${url}/consume`).send({ amount: 1 }).expect(404);
+  assert.equal(response.body.error, 'Stock lot not found.');
+});

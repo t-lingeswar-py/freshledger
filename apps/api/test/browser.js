@@ -30,25 +30,36 @@ try {
   }
 
   await page.getByRole('button', { name: 'Add stock', exact: true }).click();
-  const dialog = page.locator('dialog');
+  await page.getByRole('dialog', { name: 'Add stock lot' }).waitFor();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Item name').fill('   ');
+  await dialog.getByLabel('Storage location').fill('Produce shelf');
+  await dialog.getByRole('button', { name: 'Add stock' }).click();
+  const nameInput = dialog.getByLabel('Item name');
+  const nameError = dialog.getByText('Enter an item name.');
+  await nameError.waitFor();
+  assert.equal(await nameInput.getAttribute('aria-invalid'), 'true');
+  assert.equal(await nameInput.getAttribute('aria-describedby'), await nameError.getAttribute('id'));
   await dialog.getByLabel('Item name').fill('Gala apples');
   await dialog.getByLabel('Quantity').fill('10');
-  await dialog.getByLabel('Storage location').fill('Produce shelf');
   if (screenshots) await page.screenshot({ path: `${directory}/add-stock.png` });
   await dialog.getByRole('button', { name: 'Add stock' }).click();
   await page.getByText('Gala apples', { exact: true }).waitFor();
   await page.getByLabel('Search stock lots').fill('Gala apples');
   assert.equal(await page.getByRole('row').count(), 2);
   await page.getByRole('button', { name: 'Edit Gala apples' }).click();
+  await page.getByRole('dialog', { name: 'Edit stock lot' }).waitFor();
   await dialog.getByLabel('Storage location').fill('Cool room B');
   await dialog.getByRole('button', { name: 'Save changes' }).click();
   await page.getByText('Cool room B').waitFor();
   await page.getByRole('button', { name: 'Use Gala apples' }).click();
+  await page.getByRole('dialog', { name: 'Use stock' }).waitFor();
   await dialog.getByLabel('Amount used').fill('4');
   await dialog.getByRole('button', { name: 'Record usage' }).click();
   await page.getByText('Stock usage recorded.').waitFor();
   assert.equal(await page.locator('tbody .quantity').textContent(), '6');
   await page.getByRole('button', { name: 'Remove Gala apples' }).click();
+  await page.getByRole('dialog', { name: 'Remove stock lot' }).waitFor();
   await dialog.getByRole('button', { name: 'Remove lot' }).click();
   await page.getByText('No matching stock lots').waitFor();
   await page.getByRole('button', { name: 'Clear filters' }).click();

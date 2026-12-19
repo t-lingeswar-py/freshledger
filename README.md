@@ -108,16 +108,15 @@ This builds the web app and exercises create, search, edit, usage, removal and s
 
 ## Code0 development experience
 
-I used [Code0 / CodeZero](https://marketplace.visualstudio.com/items?itemName=frigga.code0) version 2.3.5 in VS Code to inspect the completed application and its development history. After enabling the trusted workspace, I added only FreshLedger to the team graph. CodeZero reported 36 indexed entries. The activities below record what the extension showed and what I checked independently.
+I used [Code0 / CodeZero](https://marketplace.visualstudio.com/items?itemName=frigga.code0) version 2.3.5 in VS Code during final development and verification. I added the FreshLedger checkout to the team graph and connected OpenRouter’s free tier. I used read-only chat requests and made the changes myself.
 
-| Development activity | Code0 interaction and outcome | Independent verification |
+| Development activity | How Code0 helped | Independent verification and outcome |
 | --- | --- | --- |
-| Prepare repository context | Added the FreshLedger checkout to the CodeZero team graph. The sidebar showed the repository as indexed, making its structure available to the extension. | Compared the repository name and indexed commit with the public GitHub project. |
-| Inspect development history | Opened Git Tree and reviewed the `main` branch and the pantry inventory commit. The view helped confirm which checkout I was inspecting. | Compared the displayed commit message with `git log` and checked the working tree. |
-| Trace the API structure | Opened Functions and selected the API source group. The diagram connected `app.js`, the lot routes, services, model and domain files. It helped check the separation of responsibilities. | Read the Express route and service modules and ran the API integration tests. The diagram groups routes by file, so I checked the mounted endpoints in source. |
-| Explore AI naming | Selected OpenRouter and attempted to name the API feature. CodeZero reported that OpenRouter was not connected. The connection flow was opened for authorization. | Checked the actual route names and behavior in source and tests. No generated name was used. |
-
-The application was implemented and tested independently. AI-generated suggestions were not used for the implementation. OpenRouter authorization is required for CodeZero’s AI naming and chat features.
+| Review architecture and history | Git Tree showed the `main` history, and Graph mapped dependencies between API and web modules. The views helped confirm the checkout and layer boundaries. | Compared the commit with `git log` and the map with module imports. The production build passed. |
+| Trace API routes | Functions linked `app.js` to the lot routes, services, model and domain files. It helped locate the code behind inventory requests. | Read the mounted Express routes and ran integration tests. I checked the nested endpoints in source because the view groups routes by file. |
+| Check freshness boundaries | Asked chat to explain `lotStatus` and suggest boundary tests. It highlighted the seven-day and eight-day cases. | Existing tests covered the threshold. I added a year-change case for both sides and ran the domain tests. |
+| Check stock consumption | Asked chat how simultaneous consumption and missing lots behave. It suggested testing consumption after a lot is removed. | Adapted the suggestion to the project’s Node and Supertest workflow, then verified the 404 response and the existing concurrent-consumption test. The test covers a removed lot without simulating a timing race. |
+| Improve validation feedback | Asked chat for a screen-reader improvement in `StockDialog`. It recommended linking errors with `aria-describedby` and marking invalid fields. | Implemented field labels and error associations, then used Playwright to submit a whitespace-only name and verify the error link and invalid state. The full browser workflow passed. |
 
 ## Known limitations
 
